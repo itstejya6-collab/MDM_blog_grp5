@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Twin Technology.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --black:#080808;
+  --white:#f2f0eb;
+  --gray:#1a1a1a;
+  --mid:#333;
+  --muted:#666;
+  --accent:#f2f0eb;
+  --yellow:#d4ff00;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Barlow',sans-serif;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.6;
+  cursor:none;
+  overflow-x:hidden;
+}
+
+/* CURSOR */
+.cursor{
+  position:fixed;
+  width:10px;height:10px;
+  background:var(--white);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  position:fixed;
+  width:36px;height:36px;
+  border:1px solid rgba(242,240,235,0.4);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.08s,width 0.4s,height 0.4s,opacity 0.3s;
+}
+body:hover .cursor-ring{opacity:1;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 40px;
+  z-index:100;
+  mix-blend-mode:difference;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;
+  letter-spacing:0.08em;
+  color:var(--white);
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--white);
+  text-decoration:none;
+  opacity:0.5;
+  transition:opacity 0.25s;
+}
+.nav-links a:hover{opacity:1;}
+.nav-tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--white);
+  opacity:0.35;
+}
+
+/* MARQUEE */
+.marquee-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--mid);
+  border-bottom:1px solid var(--mid);
+  padding:14px 0;
+}
+.marquee-track{
+  display:flex;
+  white-space:nowrap;
+  animation:marquee 22s linear infinite;
+}
+.marquee-track span{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:0 40px;
+}
+.marquee-track span.dot{
+  color:var(--yellow);
+  padding:0;
+}
+@keyframes marquee{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:0 40px 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-num{
+  position:absolute;
+  top:120px;right:40px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:220px;
+  color:rgba(242,240,235,0.03);
+  line-height:1;
+  user-select:none;
+  letter-spacing:-0.02em;
+}
+.hero-tag-row{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:32px;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--mid);
+  padding:7px 16px;
+  border-radius:40px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-pill .dot{
+  width:6px;height:6px;
+  background:var(--yellow);
+  border-radius:50%;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-pill-plain{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+.hero-headline{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,11vw,160px);
+  line-height:0.92;
+  letter-spacing:-0.01em;
+  color:var(--white);
+  margin-bottom:40px;
+}
+.hero-headline em{
+  font-style:normal;
+  color:var(--yellow);
+}
+
+.hero-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:40px;
+}
+.hero-desc{
+  max-width:460px;
+  font-size:15px;
+  font-weight:300;
+  color:rgba(242,240,235,0.55);
+  line-height:1.7;
+}
+.hero-cta{
+  flex-shrink:0;
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--black);
+  background:var(--white);
+  padding:14px 28px;
+  border-radius:40px;
+  text-decoration:none;
+  transition:background 0.25s,color 0.25s;
+}
+.hero-cta:hover{background:var(--yellow);color:var(--black);}
+.hero-cta svg{width:14px;height:14px;}
+
+/* SECTIONS GENERAL */
+section{padding:120px 40px;}
+
+.section-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:60px;
+  display:flex;align-items:center;gap:16px;
+}
+.section-label::after{
+  content:'';flex:1;
+  height:1px;background:var(--mid);
+}
+
+/* REVEAL ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+.reveal-delay-5{transition-delay:0.5s;}
+
+/* ── WHAT IS ── */
+.what-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+.what-left h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,100px);
+  line-height:0.92;
+  color:var(--white);
+  margin-bottom:32px;
+  letter-spacing:-0.01em;
+}
+.def-block{
+  border-top:1px solid var(--mid);
+  padding-top:28px;
+  margin-top:28px;
+}
+.def-block p{
+  font-size:13px;
+  color:var(--muted);
+  font-style:italic;
+  line-height:1.7;
+}
+.def-block strong{color:var(--white);font-style:normal;font-weight:400;}
+.what-right{padding-top:20px;}
+.what-right p{
+  font-size:17px;font-weight:300;
+  color:rgba(242,240,235,0.65);
+  line-height:1.8;
+  margin-bottom:24px;
+}
+.analogy-box{
+  border:1px solid var(--mid);
+  padding:28px;
+  margin-top:40px;
+  position:relative;
+}
+.analogy-box::before{
+  content:'ANALOGY';
+  position:absolute;
+  top:-10px;left:20px;
+  background:var(--black);
+  padding:0 8px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.18em;
+  color:var(--yellow);
+}
+.analogy-box p{
+  font-size:15px;
+  color:rgba(242,240,235,0.7);
+  line-height:1.75;
+  margin:0;
+}
+
+/* ── DIVIDER MARQUEE ── */
+.mid-marquee{
+  border-top:1px solid var(--mid);
+  border-bottom:1px solid var(--mid);
+  padding:18px 0;
+  overflow:hidden;
+}
+.mid-marquee .marquee-track span{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;
+  letter-spacing:0.06em;
+  color:var(--mid);
+  padding:0 30px;
+}
+.mid-marquee .marquee-track span.hi{color:var(--white);}
+.mid-marquee .marquee-track{animation-duration:16s;}
+
+/* ── HOW IT WORKS ── */
+.how-h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,100px);
+  line-height:0.92;
+  color:var(--white);
+  margin-bottom:80px;
+  letter-spacing:-0.01em;
+}
+.steps-list{list-style:none;}
+.step-item{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  gap:0 40px;
+  align-items:start;
+  padding:36px 0;
+  border-bottom:1px solid var(--mid);
+  cursor:default;
+  transition:background 0.3s;
+}
+.step-item:first-child{border-top:1px solid var(--mid);}
+.step-item:hover .step-title{color:var(--yellow);}
+.step-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:54px;
+  color:rgba(242,240,235,0.1);
+  line-height:1;
+}
+.step-body .step-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:24px;font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:var(--white);
+  margin-bottom:10px;
+  transition:color 0.3s;
+}
+.step-body p{
+  font-size:15px;font-weight:300;
+  color:rgba(242,240,235,0.5);
+  line-height:1.7;
+  max-width:540px;
+}
+.step-tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);
+  border:1px solid var(--mid);
+  padding:6px 14px;border-radius:40px;
+  white-space:nowrap;
+  align-self:center;
+}
+
+/* ── INDUSTRIES ── */
+.ind-h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,100px);
+  line-height:0.92;
+  color:var(--white);
+  margin-bottom:80px;
+  letter-spacing:-0.01em;
+}
+.ind-list{list-style:none;}
+.ind-item{
+  display:grid;
+  grid-template-columns:60px 1fr 1fr auto;
+  align-items:center;
+  gap:40px;
+  padding:28px 0;
+  border-bottom:1px solid var(--mid);
+  transition:all 0.3s;
+  cursor:default;
+}
+.ind-item:first-child{border-top:1px solid var(--mid);}
+.ind-item:hover{padding-left:20px;}
+.ind-item:hover .ind-name{color:var(--yellow);}
+.ind-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:500;
+  letter-spacing:0.1em;
+  color:var(--muted);
+}
+.ind-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;
+  letter-spacing:0.03em;
+  color:var(--white);
+  transition:color 0.3s;
+}
+.ind-desc{
+  font-size:14px;font-weight:300;
+  color:rgba(242,240,235,0.45);
+  line-height:1.6;
+}
+.ind-badge{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);
+  border:1px solid var(--mid);
+  padding:6px 14px;border-radius:40px;
+  white-space:nowrap;
+}
+.ind-badge a{
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.ind-badge a:hover{color:var(--white);}
+
+/* ── INSIGHT FULL WIDTH ── */
+.insight-full{
+  background:var(--gray);
+  padding:80px 40px;
+  position:relative;
+  overflow:hidden;
+}
+.insight-full::before{
+  content:'INSIGHT';
+  position:absolute;top:40px;right:40px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:140px;
+  color:rgba(255,255,255,0.03);
+  line-height:1;
+  pointer-events:none;
+}
+.insight-inner{max-width:800px;}
+.insight-label-tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--yellow);
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.insight-label-tag::before{
+  content:'';width:24px;height:1px;background:var(--yellow);
+}
+.insight-full blockquote{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,3.5vw,48px);
+  line-height:1.15;
+  color:var(--white);
+  letter-spacing:0.01em;
+  margin-bottom:28px;
+}
+.insight-full p{
+  font-size:15px;font-weight:300;
+  color:rgba(242,240,235,0.55);
+  line-height:1.75;
+  max-width:620px;
+}
+
+/* ── BENEFITS / CHALLENGES ── */
+.bc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  margin-top:60px;
+}
+.bc-col{background:var(--gray);padding:48px 40px;}
+.bc-col:first-child{border-right:2px solid var(--black);}
+.bc-col-head{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;
+  letter-spacing:0.02em;
+  margin-bottom:36px;
+}
+.bc-col-head.green{color:var(--yellow);}
+.bc-col-head.red{color:rgba(242,240,235,0.4);}
+.bc-list{list-style:none;}
+.bc-list li{
+  display:flex;gap:16px;
+  padding:14px 0;
+  border-bottom:1px solid var(--mid);
+  font-size:14px;font-weight:300;
+  color:rgba(242,240,235,0.55);
+  line-height:1.6;
+  align-items:flex-start;
+}
+.bc-list li:last-child{border-bottom:none;}
+.bc-list li .mark{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.1em;
+  color:var(--muted);
+  flex-shrink:0;
+  margin-top:3px;
+}
+.bc-list.green li .mark{color:var(--yellow);}
+
+/* ── FUTURE ── */
+.future-h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,100px);
+  line-height:0.92;
+  color:var(--white);
+  letter-spacing:-0.01em;
+  margin-bottom:80px;
+}
+.future-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+}
+.future-card{
+  background:var(--gray);
+  padding:48px 40px;
+  position:relative;
+  overflow:hidden;
+  transition:background 0.3s;
+}
+.future-card:hover{background:var(--mid);}
+.future-card-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px;
+  color:rgba(242,240,235,0.06);
+  line-height:1;
+  position:absolute;bottom:20px;right:24px;
+  pointer-events:none;
+}
+.future-card-year{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--yellow);
+  margin-bottom:20px;
+}
+.future-card h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;
+  letter-spacing:0.03em;
+  color:var(--white);
+  margin-bottom:14px;
+}
+.future-card p{
+  font-size:14px;font-weight:300;
+  color:rgba(242,240,235,0.5);
+  line-height:1.7;
+}
+
+/* ── CONCLUSION ── */
+.conclusion{
+  min-height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:120px 40px;
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid var(--mid);
+}
+.conclusion::before{
+  content:'END.';
+  position:absolute;
+  right:-20px;bottom:-40px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:280px;
+  color:rgba(242,240,235,0.025);
+  line-height:1;
+  pointer-events:none;
+  letter-spacing:-0.02em;
+}
+.conclusion-inner{max-width:860px;}
+.conclusion-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:48px;
+  display:flex;align-items:center;gap:16px;
+}
+.conclusion-label::before{content:'';width:32px;height:1px;background:var(--muted);}
+.conclusion h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,7vw,110px);
+  line-height:0.9;
+  color:var(--white);
+  letter-spacing:-0.01em;
+  margin-bottom:48px;
+}
+.conclusion h2 em{font-style:normal;color:var(--yellow);}
+.conclusion-body p{
+  font-size:17px;font-weight:300;
+  color:rgba(242,240,235,0.55);
+  line-height:1.8;
+  max-width:640px;
+  margin-bottom:20px;
+}
+.conclusion-line{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(26px,3vw,42px);
+  color:var(--white);
+  line-height:1.15;
+  margin-top:48px;
+  letter-spacing:0.01em;
+  max-width:680px;
+}
+.conclusion-line span{color:var(--yellow);}
+
+/* ── REFERENCES ── */
+.refs-sec{
+  padding:80px 40px;
+  border-top:1px solid var(--mid);
+}
+.refs-sec .section-label{margin-bottom:36px;}
+.refs-ol{
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.refs-ol li{
+  padding:16px 0;
+  border-bottom:1px solid var(--mid);
+  display:flex;gap:20px;
+  font-size:13px;font-weight:300;
+  color:var(--muted);
+  align-items:baseline;
+}
+.refs-ol li .rn{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.1em;
+  color:rgba(242,240,235,0.2);
+  flex-shrink:0;
+  width:28px;
+}
+.refs-ol a{color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.refs-ol a:hover{color:var(--white);}
+
+/* ── FOOTER ── */
+footer{
+  padding:40px;
+  border-top:1px solid var(--mid);
+  display:flex;align-items:center;justify-content:space-between;
+}
+footer .fl{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;
+  letter-spacing:0.08em;
+  color:var(--white);
+  opacity:0.3;
+}
+footer p{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:20px 24px;}
+  .nav-links{display:none;}
+  section{padding:80px 24px;}
+  .what-grid{grid-template-columns:1fr;gap:48px;}
+  .ind-item{grid-template-columns:40px 1fr;gap:20px;}
+  .ind-desc,.ind-badge{display:none;}
+  .bc-grid{grid-template-columns:1fr;}
+  .bc-col:first-child{border-right:none;border-bottom:2px solid var(--black);}
+  .future-grid{grid-template-columns:1fr;}
+  .refs-ol{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+  .hero{padding:0 24px 48px;}
+  .hero-bottom{flex-direction:column;align-items:flex-start;}
+  .step-item{grid-template-columns:56px 1fr;gap:20px;}
+  .step-tag{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Home</a>
+  <div class="nav-links">
+    <a href="#what">What.</a>
+    <a href="#how">How.</a>
+    <a href="#industries">Industries.</a>
+    <a href="#future">Future.</a>
+  </div>
+  <span class="nav-tag">Industry 4.0 — 2026</span>
+</nav>
+
+<!-- TOP MARQUEE -->
+<div class="marquee-wrap" style="margin-top:0;padding-top:0;border-top:none;">
+  <div class="marquee-track">
+    <span>Digital Twin Technology</span><span class="dot">·</span>
+    <span>Bridging Physical &amp; Digital</span><span class="dot">·</span>
+    <span>IoT — AI — Cloud</span><span class="dot">·</span>
+    <span>Industry 4.0</span><span class="dot">·</span>
+    <span>Real-Time Intelligence</span><span class="dot">·</span>
+    <span>Predictive Systems</span><span class="dot">·</span>
+    <span>Digital Twin Technology</span><span class="dot">·</span>
+    <span>Bridging Physical &amp; Digital</span><span class="dot">·</span>
+    <span>IoT — AI — Cloud</span><span class="dot">·</span>
+    <span>Industry 4.0</span><span class="dot">·</span>
+    <span>Real-Time Intelligence</span><span class="dot">·</span>
+    <span>Predictive Systems</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-num">01</div>
+
+  <div class="hero-tag-row">
+    <div class="hero-pill">
+      <span class="dot"></span>
+      Live Technology · 2026
+    </div>
+    <span class="hero-pill-plain">Academic Technical Blog</span>
+  </div>
+
+  <h1 class="hero-headline reveal">
+    Digital<br>
+    Twin<br>
+    <em>Technology.</em>
+  </h1>
+
+  <div class="hero-bottom reveal reveal-delay-2">
+    <p class="hero-desc">How a virtual replica of the real world is quietly becoming the backbone of modern engineering — from jet engines to human hearts to entire cities.</p>
+    <a href="#what" class="hero-cta">
+      Read Now
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- MID MARQUEE -->
+<div class="mid-marquee">
+  <div class="marquee-track" style="animation-direction:reverse;">
+    <span class="hi">Physical World</span><span>↔</span>
+    <span>Data Stream</span><span>↔</span>
+    <span class="hi">Digital Model</span><span>↔</span>
+    <span>AI Analysis</span><span>↔</span>
+    <span class="hi">Predictive Action</span><span>↔</span>
+    <span>Physical World</span><span>↔</span>
+    <span>Data Stream</span><span>↔</span>
+    <span class="hi">Digital Model</span><span>↔</span>
+    <span>AI Analysis</span><span>↔</span>
+    <span class="hi">Predictive Action</span><span>↔</span>
+  </div>
+</div>
+
+<!-- WHAT IS A DIGITAL TWIN -->
+<section id="what">
+  <div class="section-label">01 — What Is a Digital Twin</div>
+  <div class="what-grid">
+    <div class="what-left reveal">
+      <h2>A Living<br>Digital<br>Shadow.</h2>
+      <div class="def-block">
+        <p><strong>Digital Twin —</strong> a dynamic virtual model of a physical entity, connected through IoT sensors and data pipelines, that simulates, monitors, and predicts the behaviour of the real-world system it represents. First proposed by <strong>Dr. Michael Grieves</strong> in 2002; operationalised by <strong>NASA</strong> in 2010 to monitor spacecraft health.</p>
+      </div>
+    </div>
+    <div class="what-right reveal reveal-delay-2">
+      <p>In 2016, a GE wind turbine in Texas began sending distress signals — not through a siren, but through data. Thousands of sensors streamed readings to a virtual model living in the cloud. Engineers watching that digital replica detected an anomaly. They scheduled maintenance. The physical turbine never failed.</p>
+      <p>That is a Digital Twin in action. Every machine, building, and even the human body can now have a digital shadow — a living, breathing virtual counterpart that mirrors its physical state in real time.</p>
+      <p>What separates it from a 3D model or a simulation? <strong>Real-time data synchronisation.</strong> A CAD drawing is a snapshot. A Digital Twin is a live feed.</p>
+
+      <div class="analogy-box reveal reveal-delay-3">
+        <p>Imagine you have a doppelgänger — an identical version of yourself that exists digitally. Every time your heart rate changes, theirs does too. Doctors can study your doppelgänger, run surgical simulations, predict a health crisis — without touching you once. Now apply that logic to a jet engine, a factory floor, or an entire city. That is the Digital Twin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="padding-top:0;">
+  <div class="section-label">02 — How It Works</div>
+  <h2 class="how-h2 reveal">Five Steps.<br>One Feedback Loop.</h2>
+
+  <ul class="steps-list">
+    <li class="step-item reveal">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">Physical Entity — The Source of Truth</div>
+        <p>Sensors embedded in the real-world object — a jet engine, a factory machine, a patient's wearable — collect raw data continuously: temperature, pressure, vibration, flow rates, electrical output. This is the foundation. Without quality sensor data, the twin is blind.</p>
+      </div>
+      <div class="step-tag">IoT Layer</div>
+    </li>
+    <li class="step-item reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">Data Pipeline — The Nervous System</div>
+        <p>IoT networks transmit sensor data in real time to the cloud or edge computing nodes. Platforms like Siemens' MindSphere and GE's Predix handle this at industrial scale — processing millions of data points per second. Reliability here determines how "live" the twin actually is.</p>
+      </div>
+      <div class="step-tag">Data Pipeline</div>
+    </li>
+    <li class="step-item reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">Virtual Model — The Brain</div>
+        <p>The digital model ingests incoming data and updates its state. AI and machine learning algorithms analyse historical patterns, detect anomalies, and project future behaviour. The model can run "what-if" scenarios — what happens if I push this turbine 15% harder? The answer arrives in milliseconds, not after an expensive physical test.</p>
+      </div>
+      <div class="step-tag">AI + ML</div>
+    </li>
+    <li class="step-item reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Insight & Action — The Output</div>
+        <p>Engineers receive dashboards, alerts, and automated recommendations. In advanced deployments, the twin feeds commands back to the physical system — closing the loop entirely. Maintenance schedules generate automatically. Adjustments happen proactively, not reactively.</p>
+      </div>
+      <div class="step-tag">Operational</div>
+    </li>
+    <li class="step-item reveal reveal-delay-4">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-title">Continuous Learning — The Compounding Advantage</div>
+        <p>Over time, the twin gets smarter. Each cycle of operation trains the embedded AI models. A turbine with a three-year twin is far more accurately predicted than one commissioned last month. This compounding intelligence is what makes Digital Twins increasingly valuable the longer they run.</p>
+      </div>
+      <div class="step-tag">Self-Improving</div>
+    </li>
+  </ul>
+</section>
+
+<!-- FIRST INSIGHT -->
+<div class="insight-full">
+  <div class="insight-inner">
+    <div class="insight-label-tag reveal">Unique Insight — Edge vs. Cloud</div>
+    <blockquote class="reveal reveal-delay-1">Most Digital Twin implementations fail not at the idea stage, but at the architecture stage.</blockquote>
+    <p class="reveal reveal-delay-2">For latency-sensitive applications — like a robotic arm on an assembly line — waiting for cloud round-trips is too slow. Industrial-grade twins increasingly run AI inference at the edge (inside the factory), reserving cloud infrastructure for historical analysis and model retraining. This hybrid edge-cloud architecture is what separates toy implementations from production-grade deployments — and it is almost never discussed in introductory material.</p>
+  </div>
+</div>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="section-label">03 — Real-World Applications</div>
+  <h2 class="ind-h2 reveal">Six Industries.<br>Already Deployed.</h2>
+
+  <ul class="ind-list">
+    <li class="ind-item reveal">
+      <div class="ind-num">01</div>
+      <div class="ind-name">Manufacturing</div>
+      <div class="ind-desc">Siemens runs fully digital factories in Amberg, Germany — Digital Twins of every machine detect defects before they cause downtime. Unplanned stoppages reduced by over 70%.</div>
+      <div class="ind-badge"><a href="https://press.siemens.com/global/en/pressrelease/siemens-invest-over-eu200-million-build-factory-future-amberg-germany" target="_blank">Siemens Digital Factory</a></div>
+    </li>
+    <li class="ind-item reveal reveal-delay-1">
+      <div class="ind-num">02</div>
+      <div class="ind-name">Aerospace</div>
+      <div class="ind-desc">Rolls-Royce maintains living twins of every engine it sells — tracking 50+ parameters per flight to predict maintenance needs before the aircraft returns to the gate. NASA pioneered this with the Apollo spacecraft.</div>
+      <div class="ind-badge"><a href="https://www.rolls-royce.com/products-and-services/civil-aerospace/services/totalcare.aspx" target="_blank">Rolls-Royce TotalCare</a></div>
+    </li>
+    <li class="ind-item reveal reveal-delay-2">
+      <div class="ind-num">03</div>
+      <div class="ind-name">Healthcare</div>
+      <div class="ind-desc">Dassault Systèmes' Living Heart Project builds cardiac Digital Twins for individual patients — testing surgical procedures and drug interactions without touching the patient. Clinical trials of a virtual kind.</div>
+      <div class="ind-badge"><a href="https://www.3ds.com/3dexperiencelab/portfolio/living-heart" target="_blank">Living Heart Project</a></div>
+    </li>
+    <li class="ind-item reveal reveal-delay-3">
+      <div class="ind-num">04</div>
+      <div class="ind-name">Smart Cities</div>
+      <div class="ind-desc">Singapore's Virtual Singapore — a city-scale 3D model updated with live traffic, energy, and environmental data — used to plan infrastructure, disaster response, and solar deployment across an entire nation.</div>
+      <div class="ind-badge"><a href="https://geospatialworld.net/prime/case-study/national-mapping/virtual-singapore-building-a-3d-empowered-smart-nation/" target="_blank">Virtual Singapore, NRF</a></div>
+    </li>
+    <li class="ind-item reveal reveal-delay-4">
+      <div class="ind-num">05</div>
+      <div class="ind-name">Energy</div>
+      <div class="ind-desc">GE Vernova deploys Digital Twins across wind farms globally — simulating each turbine individually and collectively, improving farm yield by 2–5%. At scale, that translates to hundreds of millions in additional annual revenue.</div>
+      <div class="ind-badge"><a href="https://www.ge.com/news/press-releases/ge-launches-next-evolution-wind-energy-making-renewables-more-efficient-economic" target="_blank">GE Vernova Wind</a></div>
+    </li>
+    <li class="ind-item reveal reveal-delay-5">
+      <div class="ind-num">06</div>
+      <div class="ind-name">Automotive</div>
+      <div class="ind-desc">Tesla runs a Digital Twin on every vehicle it sells — streaming data to feed model updates, identify fleet-wide anomalies, and refine Autopilot training data. Your car's twin may know you need a brake service before you do.</div>
+      <div class="ind-badge"><a href="https://www.tesla.com/fleet" target="_blank">Tesla Fleet Learning</a></div>
+    </li>
+  </ul>
+</section>
+
+<!-- BENEFITS / CHALLENGES -->
+<section style="padding-top:0;">
+  <div class="section-label">04 — Benefits &amp; Challenges</div>
+  <div class="bc-grid reveal">
+    <div class="bc-col">
+      <div class="bc-col-head green">Benefits.</div>
+      <ul class="bc-list green">
+        <li><span class="mark">+</span>Predictive maintenance cuts unplanned downtime by 30–50% in most industrial deployments</li>
+        <li><span class="mark">+</span>Remote monitoring eliminates physical inspections in dangerous or inaccessible environments</li>
+        <li><span class="mark">+</span>"What-if" simulation replaces expensive physical prototyping — Airbus slashed A350 development costs using digital prototyping</li>
+        <li><span class="mark">+</span>Energy optimisation through real-time load balancing in smart grids and buildings</li>
+        <li><span class="mark">+</span>Product-as-a-service business models become viable when you know exactly how every unit performs globally</li>
+        <li><span class="mark">+</span>Carbon footprint tracking and sustainability reporting become measurable, not estimated</li>
+      </ul>
+    </div>
+    <div class="bc-col">
+      <div class="bc-col-head red">Challenges.</div>
+      <ul class="bc-list">
+        <li><span class="mark">−</span>Data quality and sensor drift — a degraded or miscalibrated sensor corrupts the model silently and invisibly</li>
+        <li><span class="mark">−</span>Legacy equipment wasn't designed to stream data; retrofitting older machinery with IoT is expensive and non-trivial</li>
+        <li><span class="mark">−</span>Cybersecurity exposure — every connected physical system is also a potential attack surface</li>
+        <li><span class="mark">−</span>Data ownership ambiguity — when a turbine's twin is operated by the airline but data flows to the manufacturer, who owns it?</li>
+        <li><span class="mark">−</span>Skills gap — operating a Digital Twin requires a rare blend of domain expertise and data science</li>
+        <li><span class="mark">−</span>Model drift — if the physical system evolves and the twin isn't updated, it gradually becomes a model of something that no longer exists</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECOND INSIGHT -->
+<div class="insight-full" style="margin:0;">
+  <div class="insight-inner">
+    <div class="insight-label-tag reveal">Unique Insight — The Silent Failure Mode</div>
+    <blockquote class="reveal reveal-delay-1">The hardest long-term challenge in Digital Twins isn't building them. It's keeping them honest.</blockquote>
+    <p class="reveal reveal-delay-2">Most implementations fail not because of technology, but because of model drift. The physical system evolves — parts are replaced, configurations change, environmental conditions shift. If the twin isn't systematically updated to reflect these physical changes, it gradually becomes a model of a system that no longer exists. Maintaining model-physical alignment over a 10–20 year asset lifecycle is the true unsolved challenge in the field — and almost no introductory article discusses it.</p>
+  </div>
+</div>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="section-label">05 — Future Scope</div>
+  <h2 class="future-h2 reveal">The Next<br>Decade.</h2>
+
+  <div class="future-grid">
+    <div class="future-card reveal">
+      <div class="future-card-num">01</div>
+      <div class="future-card-year">2026 – 2028</div>
+      <h3>Autonomous Twins</h3>
+      <p>Twins that don't just advise humans but take autonomous corrective action — adjusting machine parameters, rerouting supply chains, or scheduling maintenance without human approval. Early versions are already operational in advanced manufacturing.</p>
+    </div>
+    <div class="future-card reveal reveal-delay-1">
+      <div class="future-card-num">02</div>
+      <div class="future-card-year">2026 – 2030</div>
+      <h3>Human Digital Twins</h3>
+      <p>Personalised organ and full-body twins — informed by genomics, wearables, and imaging — will allow doctors to simulate the effect of a drug on your specific biology before administering it. Philips and Siemens Healthineers are already investing deeply here.</p>
+    </div>
+    <div class="future-card reveal reveal-delay-2">
+      <div class="future-card-num">03</div>
+      <div class="future-card-year">2028 – 2035</div>
+      <h3>A Twin of Earth Itself</h3>
+      <p>The EU's "Destination Earth" initiative aims to build a complete Digital Twin of the planet — modelling climate, oceans, ice caps, and atmosphere with unprecedented resolution to support climate policy. The most ambitious engineering project in human history.</p>
+    </div>
+    <div class="future-card reveal reveal-delay-3">
+      <div class="future-card-num">04</div>
+      <div class="future-card-year">2030+</div>
+      <h3>The Industrial Metaverse</h3>
+      <p>As AR/VR matures, engineers will step inside their Digital Twins — walking through a virtual refinery, reaching out to interact with a simulated pipeline. The boundary between simulation and physical reality will dissolve for industrial professionals before it does for anyone else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+  <div class="conclusion-inner">
+    <div class="conclusion-label">06 — Conclusion</div>
+    <h2 class="reveal">The Physical World<br>Is Getting A<br><em>Digital Shadow.</em></h2>
+    <div class="conclusion-body reveal reveal-delay-2">
+      <p>We are living through a quiet but profound shift in how humanity relates to the physical world. For centuries, understanding a system meant interacting with it — touching it, testing it, sometimes breaking it. Digital Twin technology is rewriting that relationship.</p>
+      <p>The industries already deploying at scale — GE in energy, Siemens in manufacturing, Rolls-Royce in aerospace, Tesla in automotive — are not doing so out of curiosity. They're doing so because the advantages are measurable and compounding. As IoT sensors become cheaper, AI models more capable, and cloud infrastructure more accessible, the barriers to entry will fall for every sector.</p>
+      <p>The challenges are real — data quality, cybersecurity, model drift, skills gaps. But they are engineering problems. And engineering problems get solved.</p>
+    </div>
+    <div class="conclusion-line reveal reveal-delay-3">
+      The question every industry must now answer is: <span>how well do you want yours to see?</span>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<div class="refs-sec">
+  <div class="section-label">References</div>
+  <ol class="refs-ol">
+    <li><span class="rn">01</span><span>Unity Technologies — <a href="https://unity.com/topics/digital-twin-definition" target="_blank">Digital Twin Definition</a></span></li>
+    <li><span class="rn">02</span><span>Siemens — <a href="https://www.siemens.com/en-us/technology/digital-twin/" target="_blank">Digital Twin Technology</a></span></li>
+    <li><span class="rn">03</span><span>Autodesk — <a href="https://www.autodesk.com/design-make/emerging-tech/digital-twin" target="_blank">Design Make / Digital Twin</a></span></li>
+    <li><span class="rn">04</span><span>GE Vernova — <a href="https://www.gevernova.com/software/blog/what-digital-twin" target="_blank">What Is a Digital Twin</a></span></li>
+    <li><span class="rn">05</span><span>Grieves, M. (2005) — <a href="https://www.egr.msu.edu/classes/ece480/capstone/GrievesPresnApr06.pdf" target="_blank"> Product Lifecycle Management, McGraw-Hill</a></span></li>
+    <li><span class="rn">06</span><span>NASA (2010) —<a href="https://www.emacromall.com/reference/NASA-Modeling-Simulation-IT-Processing-Roadmap.pdf" target="_blank"> Technology Roadmap: Modelling &amp; Simulation</a></span></li>
+    <li><span class="rn">07</span><span>NRF Singapore — <a href="https://geospatialworld.net/prime/case-study/national-mapping/virtual-singapore-building-a-3d-empowered-smart-nation/" target="_blank">Virtual Singapore Programme</a></span></li>
+  </ol>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="fl">Digital Twin. 2026</span>
+  <p>Digital Twin Technology — Industry 4.0 Academic Series</p>
+  <p>IoT · AI · Cloud · Industry 4.0</p>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.ind-item,.step-item,.future-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='60px';ring.style.height='60px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';});
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});
+},{threshold:0.12});
+reveals.forEach(el=>io.observe(el));
+
+// Trigger hero reveals immediately
+document.querySelectorAll('.hero .reveal').forEach(el=>setTimeout(()=>el.classList.add('in'),100));
+</script>
+</body>
+</html>
